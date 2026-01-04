@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AUTHENTIC Estacas | Riego inteligente en terracota (con nutrición)</title>
+  <meta name="description" content="AUTHENTIC Estacas: sistema de autoriego en terracota que entrega agua + fertilizante orgánico de forma lenta y constante. Ideal para macetas, interior y exterior." />
+  <meta name="theme-color" content="#C26A4A" />
+
+  <!-- Open Graph (para compartir en WhatsApp/IG) -->
+  <meta property="og:title" content="AUTHENTIC Estacas | Riego inteligente en terracota" />
+  <meta property="og:description" content="Olvidate de regar todos los días. Riego lento + nutrición en una sola pieza." />
+  <meta property="og:type" content="website" />
+  <!-- Reemplazá por tu URL y una imagen real cuando tengas -->
+  <meta property="og:url" content="https://tudominio.com" />
+  <meta property="og:image" content="https://tudominio.com/og-authentic.jpg" />
+
+  <style>
+    :root{
+      --bg: #0f0f11;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --muted2: rgba(255,255,255,.60);
+      --line: rgba(255,255,255,.12);
+      --terracotta: #C26A4A;
+      --terracotta2: #E08A5B;
+      --pink: #F1B7D0;
+      --violet: #CBB7FF;
+      --ok: #67E8A5;
+      --warn: #FBBF24;
+      --shadow: 0 22px 70px rgba(0,0,0,.45);
+      --radius: 22px;
+      --radius2: 28px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 650px at 10% -10%, rgba(203,183,255,.22), transparent 55%),
+        radial-gradient(1200px 650px at 90% 10%, rgba(241,183,208,.18), transparent 55%),
+        radial-gradient(900px 700px at 60% 90%, rgba(194,106,74,.25), transparent 55%),
+        linear-gradient(180deg, #0b0b0d, #0f0f11 35%, #0b0b0d);
+      overflow-x:hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    .container{ width: min(100%, var(--max)); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15,15,17,.72);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: conic-gradient(from 210deg, var(--terracotta), var(--terracotta2), var(--pink), var(--violet), var(--terracotta));
+      box-shadow: 0 14px 40px rgba(194,106,74,.25);
+      position: relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset: 1px;
+      border-radius: 13px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .brand strong{ letter-spacing: .5px; font-size: 14px; }
+    .brand span{ display:block; font-size: 12px; color: var(--muted2); margin-top: 2px; }
+
+    .links{ display:flex; gap: 16px; align-items:center; justify-content:center; flex: 1; }
+    .links a{ font-size: 13px; color: var(--muted); padding: 8px 10px; border-radius: 12px; }
+    .links a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+
+    .actions{ display:flex; align-items:center; gap: 10px; min-width: 220px; justify-content:flex-end; }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 13px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18); }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(194,106,74,.95), rgba(224,138,91,.95));
+      border-color: rgba(255,255,255,.16);
+      box-shadow: 0 16px 45px rgba(194,106,74,.18);
+    }
+    .btn.primary:hover{ background: linear-gradient(135deg, rgba(194,106,74,1), rgba(224,138,91,1)); }
+
+    .burger{
+      display:none;
+      width: 42px; height: 42px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      align-items:center; justify-content:center;
+    }
+    .burger svg{ opacity:.9; }
+
+    /* Mobile menu */
+    .mobile{
+      display:none;
+      padding-bottom: 14px;
+    }
+    .mobile a{ display:block; padding: 12px 10px; border-radius: 14px; color: var(--muted); }
+    .mobile a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+
+    /* Hero */
+    .hero{ padding: 44px 0 18px; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .panel{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position: relative;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 300px at 20% 20%, rgba(203,183,255,.18), transparent 60%),
+                  radial-gradient(700px 300px at 80% 35%, rgba(241,183,208,.14), transparent 60%),
+                  radial-gradient(800px 400px at 40% 95%, rgba(194,106,74,.20), transparent 62%);
+      pointer-events:none;
+      filter: blur(0px);
+    }
+
+    .hero-left{ padding: 30px; }
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .dot{ width: 8px; height: 8px; border-radius: 99px; background: var(--ok); box-shadow: 0 0 0 6px rgba(103,232,165,.15); }
+
+    h1{
+      margin: 16px 0 10px;
+      font-size: clamp(30px, 4.3vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      position: relative;
+      z-index: 1;
+    }
+    .sub{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-ctas{ display:flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    .mini{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .mini .pill{
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 74px;
+    }
+    .mini strong{ display:block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+
+    .hero-right{ padding: 16px; display:flex; flex-direction: column; gap: 12px; }
+
+    .mock{
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      position: relative;
+      min-height: 240px;
+    }
+    .mock .img{
+      position:absolute; inset: 0;
+      background:
+        radial-gradient(180px 200px at 70% 26%, rgba(203,183,255,.22), transparent 60%),
+        radial-gradient(240px 260px at 30% 30%, rgba(241,183,208,.18), transparent 62%),
+        radial-gradient(240px 260px at 45% 80%, rgba(194,106,74,.26), transparent 62%),
+        linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    }
+    .mock .caption{
+      position:absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      padding: 12px 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .stat{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+    }
+    .stat .box{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .stat .n{ font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+    .stat .l{ color: var(--muted2); font-size: 12px; margin-top: 3px; }
+
+    /* Sections */
+    section{ padding: 26px 0; }
+    .section-title{
+      display:flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    h2{ margin:0; font-size: 20px; letter-spacing: -0.01em; }
+    .hint{ color: var(--muted2); font-size: 13px; line-height: 1.45; max-width: 560px; }
+
+    .cards{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .card{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card .k{
+      display:inline-flex;
+      gap: 8px;
+      align-items:center;
+      font-size: 12px;
+      color: var(--muted2);
+      margin-bottom: 10px;
+    }
+    .badge{
+      width: 24px; height: 24px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(203,183,255,.95), rgba(241,183,208,.95));
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .card h3{ margin: 0 0 8px; font-size: 15px; letter-spacing: -0.01em; }
+    .card p{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .how{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .steps{ display:grid; gap: 10px; }
+    .step{
+      display:flex; gap: 12px; align-items:flex-start;
+      padding: 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .num{
+      width: 32px; height: 32px;
+      border-radius: 14px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight: 800;
+      background: rgba(194,106,74,.20);
+      border: 1px solid rgba(194,106,74,.35);
+      color: #ffd8c8;
+      flex: 0 0 auto;
+    }
+    .step strong{ display:block; font-size: 14px; }
+    .step span{ display:block; color: var(--muted); font-size: 13px; margin-top: 4px; line-height: 1.55; }
+
+    .packs{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .pack{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.04));
+      padding: 16px;
+      position: relative;
+      overflow:hidden;
+    }
+    .pack::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(480px 240px at 20% 20%, rgba(241,183,208,.12), transparent 60%),
+        radial-gradient(520px 240px at 80% 25%, rgba(203,183,255,.12), transparent 60%),
+        radial-gradient(700px 360px at 50% 100%, rgba(194,106,74,.16), transparent 62%);
+      pointer-events:none;
+    }
+    .pack .top{ display:flex; align-items:flex-start; justify-content:space-between; gap: 10px; position: relative; z-index:1; }
+    .pack h3{ margin:0; font-size: 15px; }
+    .chip{ font-size: 11px; color: rgba(0,0,0,.85); background: var(--warn); border-radius: 999px; padding: 6px 10px; font-weight: 800; }
+    .price{ margin: 12px 0 10px; position: relative; z-index:1; }
+    .price b{ font-size: 22px; letter-spacing: -0.01em; }
+    .price span{ color: var(--muted2); font-size: 12px; margin-left: 6px; }
+    .pack ul{ margin: 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.7; position: relative; z-index:1; }
+    .pack .cta{ margin-top: 12px; position: relative; z-index:1; display:flex; gap: 10px; flex-wrap: wrap; }
+
+    .testi{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .quote{
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .quote b{ color: var(--text); display:block; margin-top: 10px; font-size: 13px; }
+
+    .faq{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    details{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      padding: 14px 14px;
+    }
+    summary{ cursor:pointer; font-weight: 700; font-size: 14px; }
+    details p{ margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .form{
+      padding: 16px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+
+    .side{
+      padding: 16px;
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+    }
+    .side .line{ border-top: 1px solid rgba(255,255,255,.10); margin: 12px 0; }
+    .side p{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .side .list{ display:grid; gap: 10px; margin-top: 12px; }
+    .item{
+      display:flex; gap: 10px; align-items:flex-start;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding: 12px;
+    }
+    .icon{
+      width: 34px; height: 34px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(194,106,74,.18);
+      display:flex; align-items:center; justify-content:center;
+      flex: 0 0 auto;
+    }
+    .item b{ display:block; font-size: 13px; }
+    .item span{ display:block; color: var(--muted); font-size: 12px; margin-top: 3px; line-height: 1.5; }
+
+    footer{
+      padding: 26px 0 34px;
+      border-top: 1px solid var(--line);
+      color: var(--muted2);
+      font-size: 12px;
+    }
+    .foot{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Sticky bottom CTA (mobile) */
+    .sticky{
+      position: fixed;
+      left: 16px; right: 16px; bottom: 14px;
+      z-index: 60;
+      display:none;
+    }
+    .sticky .bar{
+      display:flex;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(15,15,17,.72);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 60px rgba(0,0,0,.5);
+    }
+    .sticky .bar a{ flex: 1; }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .grid{ grid-template-columns: 1fr; }
+      .links{ display:none; }
+      .burger{ display:inline-flex; }
+      .mobile.open{ display:block; }
+      .cards{ grid-template-columns: 1fr; }
+      .how{ grid-template-columns: 1fr; }
+      .packs{ grid-template-columns: 1fr; }
+      .testi{ grid-template-columns: 1fr; }
+      .faq{ grid-template-columns: 1fr; }
+      .contact{ grid-template-columns: 1fr; }
+      .mini{ grid-template-columns: 1fr; }
+      .stat{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .sticky{ display:block; }
+      footer{ padding-bottom: 98px; }
+    }
+
+    @media (prefers-reduced-motion: reduce){
+      .btn{ transition:none; }
+      .btn:hover{ transform:none; }
+    }
+
+    /* Small utility */
+    .muted{ color: var(--muted2); }
+    .sep{ height: 1px; background: rgba(255,255,255,.10); margin: 18px 0; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <strong>AUTHENTIC</strong>
+            <span>Estacas de autoriego + nutrición</span>
+          </div>
+        </a>
+
+        <nav class="links" aria-label="Navegación">
+          <a href="#beneficios">Beneficios</a>
+          <a href="#como">Cómo funciona</a>
+          <a href="#packs">Precio</a>
+          <a href="#faq">Preguntas</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="actions">
+          <a class="btn" href="#packs" title="Ver precio">Ver precio</a>
+          <a class="btn primary" href="#contacto" title="Contactar por Instagram / WhatsApp">Quiero mi estaca</a>
+          <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile" id="mobile" aria-label="Menú móvil">
+        <a href="#beneficios">Beneficios</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#packs">Precio</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="container">
+      <section class="hero">
+        <div class="grid">
+          <div class="panel hero-left">
+            <div class="tag"><span class="dot" aria-hidden="true"></span>Hechas en terracota • Ideales para macetas • Interior y exterior</div>
+
+            <h1>Olvidate de regar todos los días.<br/>La planta recibe agua <em style="font-style:normal; color:#ffd8c8;">cuando la necesita</em>.</h1>
+
+            <p class="sub">AUTHENTIC Estacas es un sistema de autoriego en terracota porosa que libera agua de forma lenta y constante. Además, podés sumar <b>fertilizante orgánico</b> para nutrir la planta durante el riego.</p>
+
+            <div class="hero-ctas">
+              <a class="btn primary" href="https://wa.me/5491161008600?text=Hola%20AUTHENTIC%2C%20quiero%20informaci%C3%B3n%20y%20precio%20de%20las%20estacas." target="_blank" rel="noreferrer">Comprar por WhatsApp</a>
+              <a class="btn" href="#packs">Ver precio</a>
+              <a class="btn" href="#mayoristas">Quiero revender</a>
+            </div>
+
+            <div class="mini" aria-label="Resumen rápido">
+              <div class="pill"><strong>Duración</strong>Hasta ~15 días con botella de 1L (según planta, clima y sustrato).</div>
+              <div class="pill"><strong>Nutrición</strong>Dosis integrada: <b>5 ml</b> por estaca, liberación lenta junto con el agua.</div>
+              <div class="pill"><strong>Hecha para durar</strong>Horneado a <b>1000°C</b> aprox. (piezas resistentes y reutilizables).</div>
+            </div>
+          </div>
+
+          <div class="panel hero-right">
+            <div class="mock" aria-label="Imagen del producto (placeholder)">
+              <div class="img" aria-hidden="true"></div>
+              <div class="caption">
+                <b style="color: rgba(255,255,255,.94);">Acá va tu foto real</b><br/>
+                Reemplazá este bloque por una imagen de tu estaca en una maceta con botella.
+              </div>
+            </div>
+
+            <div class="stat" aria-label="Datos destacados">
+              <div class="box">
+                <div class="n">+Tiempo</div>
+                <div class="l">menos riego manual</div>
+              </div>
+              <div class="box">
+                <div class="n">+Constancia</div>
+                <div class="l">humedad estable</div>
+              </div>
+              <div class="box">
+                <div class="n">+Vida</div>
+                <div class="l">plantas más felices</div>
+              </div>
+            </div>
+
+            <div class="card" style="border-radius: 22px;">
+              <div class="k"><span class="badge" aria-hidden="true"></span><span>Mensaje para vender en 1 frase</span></div>
+              <h3>“Regalá tiempo: tu planta se riega y se nutre sola.”</h3>
+              <p>Perfecto para hogares, balcones, oficinas, regalos y personas que viajan o se olvidan de regar.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="beneficios">
+        <div class="section-title">
+          <h2>¿Por qué AUTHENTIC?</h2>
+          <div class="hint">Pensado para que el riego sea simple, estable y lindo. Sin electricidad. Sin apps. Solo terracota + diseño.</div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <div class="k"><span class="badge" aria-hidden="true"></span><span>Riego inteligente</span></div>
+            <h3>La planta toma lo que necesita</h3>
+            <p>La terracota porosa permite una entrega lenta. Menos picos de riego y más estabilidad en las raíces.</p>
+          </div>
+          <div class="card">
+            <div class="k"><span class="badge" aria-hidden="true"></span><span>Ahorro de tiempo</span></div>
+            <h3>Ideal para vacaciones</h3>
+            <p>Con una botella común (1L o 750cc), podés lograr varios días de autonomía según condiciones.</p>
+          </div>
+          <div class="card">
+            <div class="k"><span class="badge" aria-hidden="true"></span><span>2 en 1</span></div>
+            <h3>Riego + nutrición</h3>
+            <p>Podés integrar fertilizante orgánico líquido para que la nutrición se libere junto con el agua, de forma gradual.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="como">
+        <div class="section-title">
+          <h2>Cómo funciona</h2>
+          <div class="hint">Instalación simple: en 2 minutos está listo. (Funciona mejor con sustratos aireados y macetas con buen drenaje.)</div>
+        </div>
+
+        <div class="how">
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <strong>Insertá la estaca en la maceta</strong>
+                <span>Enterrala cerca del borde, apuntando a la zona de raíces. Presioná firme sin golpear.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <strong>Agregá agua (y fertilizante si querés)</strong>
+                <span>Llená una botella con agua. Si usás nutrición, agregá la dosis indicada y colocala en la estaca.</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <strong>Listo: riego lento y constante</strong>
+                <span>El sistema alimenta la humedad del sustrato progresivamente. Revisá el nivel de la botella cuando te acuerdes.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="border-radius: 28px; padding: 18px;">
+            <div class="k"><span class="badge" aria-hidden="true"></span><span>Consejo pro</span></div>
+            <h3 style="margin-top:0;">¿Planta al sol = agua caliente?</h3>
+            <p>Si la botella recibe sol directo, el agua puede templarse, como cualquier botella expuesta. En la práctica, el flujo es gradual y el sustrato amortigua la temperatura. Para máxima comodidad, se puede <b>poner la botella a la sombra</b> (detrás de la maceta, con una funda, o usando botellas oscuras) y listo.</p>
+            <div class="sep"></div>
+            <p class="muted">Tip: en exterior, ubicá la botella donde no reciba sol pleno directo durante horas. En interior, funciona perfecto.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="packs">
+        <div class="section-title">
+          <h2>Packs y precio minorista</h2>
+          <div class="hint">Precio minorista vigente: <b>$8.000 por unidad</b>. Por el momento no trabajamos con promociones ni descuentos.</div>
+        </div>
+
+        <div class="packs">
+          <div class="pack">
+            <div class="top">
+              <h3>Compra minorista</h3>
+              <span class="chip">Precio único</span>
+            </div>
+            <div class="price"><b>$8.000</b><span>/ unidad</span></div>
+            <ul>
+              <li>Ideal para empezar y probar</li>
+              <li>Macetas medianas y grandes</li>
+              <li>Incluye guía rápida</li>
+            </ul>
+            <div class="cta">
+              <a class="btn primary" href="#contacto">Consultar / comprar</a>
+              <a class="btn" href="#faq">Ver preguntas</a>
+            </div>
+          </div>
+
+          <div class="pack" id="mayoristas">
+            <div class="top">
+              <h3>Mayorista (viveros)</h3>
+              <span class="chip" style="background: #a78bfa; color: rgba(0,0,0,.85);">B2B</span>
+            </div>
+            <div class="price"><b>Mayorista</b><span>— consultar</span></div>
+            <ul>
+              <li>Condiciones por volumen</li>
+              <li>Exhibidor de mostrador (opcional)</li>
+              <li>Material para venta (flyer/QR)</li>
+              <li><b>Para compras mayoristas:</b> comunicate por <b>WhatsApp</b></li>
+            </ul>
+            <div class="cta">
+              <a class="btn primary" href="https://wa.me/5491161008600?text=Hola%20AUTHENTIC%2C%20quiero%20informaci%C3%B3n%20por%20compras%20MAYORISTAS%20para%20vivero%20(reventa)." target="_blank" rel="noreferrer">WhatsApp mayorista</a>
+              <a class="btn" href="#contacto">Ver otras vías</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Lo que dicen</h2>
+          <div class="hint">Dejé testimonios ejemplo. Reemplazalos por reales (viveros/clientes) cuando quieras.</div>
+        </div>
+
+        <div class="testi">
+          <div class="quote">“Me fui 10 días y la tierra se mantuvo estable. Volví y la planta estaba perfecta.”<b>— Cliente de balcón</b></div>
+          <div class="quote">“En el local se vende bien porque se entiende fácil: enchufás botella y listo. Es un regalo ideal.”<b>— Vivero (AMBA)</b></div>
+          <div class="quote">“Me gusta que sea de terracota y reutilizable. Además queda lindo, no es plástico.”<b>— Regalo para mamá</b></div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="section-title">
+          <h2>Preguntas frecuentes</h2>
+          <div class="hint">Respuestas claras y honestas: cada planta es un mundo. Ajustás en 1 o 2 ciclos y queda perfecto.</div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>¿Cuánto dura el agua?</summary>
+            <p>Depende del tamaño de la planta, tipo de sustrato, temperatura, viento y sol. Como referencia: hasta ~15 días con botella de 1L y ~10–12 días con 750cc en condiciones moderadas.</p>
+          </details>
+          <details>
+            <summary>¿Sirve para exterior y sol pleno?</summary>
+            <p>Sí. En sol pleno, el consumo de agua suele ser mayor. Para evitar que el agua de la botella se caliente, ubicá la botella a la sombra o protegida (detrás de la maceta o con una funda).</p>
+          </details>
+          <details>
+            <summary>¿Qué fertilizante se puede usar?</summary>
+            <p>Lo ideal es fertilizante orgánico líquido (según indicación del producto). La estaca permite integrarlo y liberarlo gradualmente junto con el agua.</p>
+          </details>
+          <details>
+            <summary>¿Necesita electricidad o bomba?</summary>
+            <p>No. Funciona por porosidad de la terracota y el equilibrio de humedad del sustrato. Cero cables y cero mantenimiento complejo.</p>
+          </details>
+          <details>
+            <summary>¿Se tapa o se rompe?</summary>
+            <p>Con uso normal es durable. Si el agua tiene sedimentos, podés enjuagar la estaca cada cierto tiempo. Evitá golpes y cambios bruscos de temperatura.</p>
+          </details>
+          <details>
+            <summary>¿Cómo sé cuántas necesito?</summary>
+            <p>Depende de la maceta y la planta. Regla práctica: 1 estaca para macetas medianas; 2 (o más) para macetas grandes o plantas muy demandantes.</p>
+          </details>
+        </div>
+      </section>
+
+      <section id="contacto">
+        <div class="section-title">
+          <h2>Contacto</h2>
+          <div class="hint">Por ahora tomamos pedidos y consultas por Instagram (DM). También dejamos WhatsApp como alternativa.</div>
+        </div>
+
+        <div class="contact">
+          <div class="form">
+            <h3 style="margin:0 0 8px;">Escribinos por Instagram</h3>
+            <p class="muted" style="margin: 0 0 14px;">Por ahora tomamos pedidos y consultas por DM. Tocá el botón y mandanos tu mensaje (ideal: contanos cuántas macetas tenés y si están al sol o interior).</p>
+
+            <div style="display:flex; gap: 10px; flex-wrap: wrap;">
+              <a class="btn primary" href="https://ig.me/m/estacas_authentic" target="_blank" rel="noreferrer">Abrir DM en Instagram</a>
+              <a class="btn" href="https://instagram.com/estacas_authentic" target="_blank" rel="noreferrer">Ver perfil</a>
+              <a class="btn" href="https://wa.me/5491161008600?text=Hola%20AUTHENTIC%2C%20quiero%20hacer%20una%20consulta%20por%20las%20estacas." target="_blank" rel="noreferrer">WhatsApp (opcional)</a>
+            </div>
+
+            <div class="sep"></div>
+
+            <div class="card" style="margin: 0;">
+              <div class="k"><span class="badge" aria-hidden="true"></span><span>Mensaje sugerido (copiar/pegar)</span></div>
+              <p style="margin:0;">Hola AUTHENTIC 👋 Tengo ___ macetas (interior/exterior). Están en (sol/sombra) y quiero saber cuántas estacas necesito y el precio. Mi zona es ____.</p>
+            </div>
+          </div>
+
+          <div class="side">
+            <h3 style="margin:0 0 8px;">¿Sos vivero o revendedor?</h3>
+            <p>Te enviamos lista mayorista, condiciones, material de venta y opciones de exhibidor de mostrador.</p>
+
+            <div class="line"></div>
+
+            <div class="list">
+              <div class="item">
+                <div class="icon" aria-hidden="true">🏷️</div>
+                <div>
+                  <b>Marca registrada</b>
+                  <span>Producto con identidad: ideal para vender como regalo o solución práctica.</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="icon" aria-hidden="true">🧱</div>
+                <div>
+                  <b>Terracota real</b>
+                  <span>Material noble, reutilizable y estético. Hecho para durar.</span>
+                </div>
+              </div>
+              <div class="item">
+                <div class="icon" aria-hidden="true">🚚</div>
+                <div>
+                  <b>Entregas</b>
+                  <span>Coordinamos envíos/entregas según zona (AMBA y resto del país).</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sep"></div>
+
+            <p class="muted">Redes:</p>
+            <div style="display:flex; gap: 10px; flex-wrap:wrap; margin-top: 10px;">
+              <a class="btn" href="https://instagram.com/estacas_authentic" target="_blank" rel="noreferrer">Instagram</a>
+              <a class="btn" href="https://tiktok.com" target="_blank" rel="noreferrer">TikTok</a>
+              <a class="btn" href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="container">
+          <div class="foot">
+            <div>
+              <b style="color: rgba(255,255,255,.9)">AUTHENTIC Estacas</b>
+              <div class="muted">Riego inteligente en terracota + nutrición orgánica.</div>
+            </div>
+            <div class="muted">© <span id="year"></span> • Hecho en Argentina • <span class="muted">Esta página es una base editable</span></div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Sticky CTA (mobile) -->
+  <div class="sticky" aria-hidden="false">
+    <div class="bar">
+      <a class="btn" href="#packs">Ver precio</a>
+      <a class="btn primary" href="https://wa.me/5491161008600?text=Hola%20AUTHENTIC%2C%20quiero%20comprar%20una%20estaca." target="_blank" rel="noreferrer">WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    // Menú móvil
+    const burger = document.getElementById('burger');
+    const mobile = document.getElementById('mobile');
+
+    burger?.addEventListener('click', () => {
+      const open = mobile.classList.toggle('open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+
+    mobile?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobile.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Año
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contacto: por ahora se gestiona por Instagram/WhatsApp (sin formulario con email)
+  </script>
+</body>
+</html>
